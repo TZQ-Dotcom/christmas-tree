@@ -39,5 +39,16 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+window.addEventListener('load', function() {
+  const replaceText = (oldText, newText) => {
+    document.body.innerHTML = document.body.innerHTML.replace(oldText, newText);
+  };
+  
+  // 仅替换页面副标题
+  replaceText('璀璨圣诞树 · 点亮冬日心愿', 'To 子叶 愿万事顺意 喜乐 美好 幸运都能与你如期而至');
+});
+</script>
+
   </body>
 </html>
