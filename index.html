@@ -41,14 +41,30 @@
     <div id="root"></div>
     <script>
 window.addEventListener('load', function() {
-  const replaceText = (oldText, newText) => {
-    document.body.innerHTML = document.body.innerHTML.replace(oldText, newText);
-  };
-  
-  // 仅替换页面副标题
-  replaceText('璀璨圣诞树 · 点亮冬日心愿', 'To 子叶 愿万事顺意 喜乐 美好 幸运都能与你如期而至');
+  // 修改浏览器标签页标题
+  document.title = 'Welcome to the Christmas tree made by tzq';
+
+  // 安全遍历文本节点替换文字，不破坏DOM结构
+  function replaceTextInPage(oldText, newText) {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.textContent.includes(oldText)) {
+        node.textContent = node.textContent.replace(oldText, newText);
+      }
+    }
+  }
+
+  // 延迟1秒执行，等待页面内容渲染完成
+  setTimeout(() => {
+    replaceTextInPage('璀璨圣诞树 · 点亮冬日心愿', 'To 子叶 愿万事顺意 喜乐 美好 幸运都能与你如期而至');
+  }, 1000);
 });
 </script>
-
   </body>
 </html>
