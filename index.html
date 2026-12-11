@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- ① 浏览器标签页名称 -->
     <title>Tzq's Christmas Tree</title>
     <!-- Tailwind CSS is bundled locally via @tailwindcss/vite; MediaPipe scripts load on-demand -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,11 +41,11 @@
     <div id="root"></div>
     <script>
 window.addEventListener('load', function() {
-  // ② 这里同样设置标签页名称（撇号用双引号包裹，避免报错）
+  // 浏览器标签页名称
   document.title = "Tzq's Christmas Tree";
 
-  // 安全遍历文本节点替换文字，不破坏DOM结构
-  function replaceTextInPage(oldText, newText) {
+  // 找到包含副标题原文的文本节点
+  function findTargetNode(oldText) {
     const walker = document.createTreeWalker(
       document.body,
       NodeFilter.SHOW_TEXT,
@@ -55,15 +54,25 @@ window.addEventListener('load', function() {
     );
     let node;
     while ((node = walker.nextNode())) {
-      if (node.textContent.includes(oldText)) {
-        node.textContent = node.textContent.replace(oldText, newText);
-      }
+      if (node.textContent.includes(oldText)) return node;
     }
+    return null;
   }
 
-  // 延迟1秒执行，等待页面内容渲染完成
   setTimeout(() => {
-    replaceTextInPage('璀璨圣诞树 · 点亮冬日心愿', 'To 子叶 愿万事顺意 喜乐 美好 幸运都能与你如期而至');
+    const node = findTargetNode('璀璨圣诞树 · 点亮冬日心愿');
+    if (!node) return;
+
+    const fullText = 'To 子叶 愿万事顺意 喜乐 美好 幸运都能与你如期而至';
+    let i = 0;
+    node.textContent = '';
+
+    // 逐字打出效果
+    const timer = setInterval(() => {
+      i++;
+      node.textContent = fullText.slice(0, i);
+      if (i >= fullText.length) clearInterval(timer);
+    }, 100);
   }, 1000);
 });
 </script>
